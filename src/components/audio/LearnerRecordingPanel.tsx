@@ -17,10 +17,8 @@ export function LearnerRecordingPanel({ onRecorded, testAudioService }: Props) {
   const cleanupRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    console.log("[LearnerRecordingPanel] useEffect creating session");
     const session = new RecordingSession({
       onStateChange: (newState) => {
-        console.log("[LearnerRecordingPanel] onStateChange:", newState.status);
         setState(newState);
         if (newState.status === "completed") {
           setLastPath(newState.filePath);
@@ -47,18 +45,14 @@ export function LearnerRecordingPanel({ onRecorded, testAudioService }: Props) {
     checkInterruptedRecording();
 
     return () => {
-      console.log("[LearnerRecordingPanel] useEffect cleanup");
       cleanupRef.current?.();
       sessionRef.current = null;
     };
   }, [audioService, onRecorded, testAudioService]);
 
   async function checkInterruptedRecording() {
-    console.log("[LearnerRecordingPanel] checkInterruptedRecording");
     try {
-      // @ts-expect-error - native method
       const result = await audioService.getInterruptedRecording?.();
-      console.log("[LearnerRecordingPanel] getInterruptedRecording result:", result);
       if (result?.filePath) {
         setLastPath(result.filePath);
         setMessage("Recording interrupted — your take was saved.");
@@ -79,12 +73,10 @@ export function LearnerRecordingPanel({ onRecorded, testAudioService }: Props) {
   }
 
   async function start() {
-    console.log("[LearnerRecordingPanel] start() called", new Error().stack);
     setMessage(null);
     try {
       const session = sessionRef.current;
       if (!session) {
-        console.log("[LearnerRecordingPanel] no session");
         return;
       }
 
@@ -99,7 +91,6 @@ export function LearnerRecordingPanel({ onRecorded, testAudioService }: Props) {
   }
 
   async function stop() {
-    console.log("[LearnerRecordingPanel] stop() called");
     const session = sessionRef.current;
     if (!session) return;
 
@@ -154,39 +145,7 @@ export function LearnerRecordingPanel({ onRecorded, testAudioService }: Props) {
         On iPhone, playback pauses when the screen locks or headphones are unplugged.
       </p>
       <div className="flex flex-wrap gap-2">
-        {!isRecording ? (
-          <>
-            <button
-              key="record-btn"
-              type="button"
-              className="rounded-xl bg-stone-900 px-4 py-2 text-sm font-semibold text-white"
-              onClick={() => void start()}
-            >
-              {hasTake ? "Record again" : "Record"}
-            </button>
-            {hasTake && (
-              <>
-                <button
-                  key="play-btn"
-                  type="button"
-                  className="rounded-xl border border-stone-200 px-4 py-2 text-sm disabled:opacity-50"
-                  disabled={isRecording}
-                  onClick={() => void playTake()}
-                >
-                  Play my recording
-                </button>
-                <button
-                  key="delete-btn"
-                  type="button"
-                  className="rounded-xl border border-red-200 text-red-700 px-4 py-2 text-sm"
-                  onClick={() => void deleteTake()}
-                >
-                  Delete
-                </button>
-              </>
-            )}
-          </>
-        ) : (
+        {isRecording ? (
           <button
             key="stop-btn"
             type="button"
@@ -194,6 +153,36 @@ export function LearnerRecordingPanel({ onRecorded, testAudioService }: Props) {
             onClick={() => void stop()}
           >
             Stop
+          </button>
+        ) : (
+          <button
+            key="record-btn"
+            type="button"
+            className="rounded-xl bg-stone-900 px-4 py-2 text-sm font-semibold text-white"
+            onClick={() => void start()}
+          >
+            {hasTake ? "Record again" : "Record"}
+          </button>
+        )}
+        {hasTake && (
+          <button
+            key="play-btn"
+            type="button"
+            className="rounded-xl border border-stone-200 px-4 py-2 text-sm disabled:opacity-50"
+            disabled={isRecording}
+            onClick={() => void playTake()}
+          >
+            Play my recording
+          </button>
+        )}
+        {hasTake && !isRecording && (
+          <button
+            key="delete-btn"
+            type="button"
+            className="rounded-xl border border-red-200 text-red-700 px-4 py-2 text-sm"
+            onClick={() => void deleteTake()}
+          >
+            Delete
           </button>
         )}
       </div>

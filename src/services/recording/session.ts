@@ -20,7 +20,6 @@ export interface RecordingSessionCallbacks {
 export class RecordingSession {
   private state: RecordingState = { status: "idle" };
   private callbacks: RecordingSessionCallbacks = {};
-  private stopRequested = false;
   private doubleTapTimeout: ReturnType<typeof setTimeout> | null = null;
   private readonly DOUBLE_TAP_WINDOW_MS = 300;
 
@@ -128,7 +127,6 @@ export class RecordingSession {
    * Used when user explicitly discards or starts a new recording.
    */
   async cleanup(deleteFn: (filePath: string) => Promise<void>): Promise<void> {
-    console.log("[RecordingSession] cleanup called, current state:", this.state.status);
     if (this.state.status === "completed" && this.state.filePath) {
       await deleteFn(this.state.filePath);
     }
@@ -140,7 +138,7 @@ export class RecordingSession {
    * Ensures second recording never overwrites first file.
    */
   async startNewRecording(
-    startFn: () => Promise<RecordingResult>,
+    startFn: () => Promise<void>,
     deleteFn: (filePath: string) => Promise<void>
   ): Promise<void> {
     if (this.state.status === "completed") {
@@ -151,7 +149,6 @@ export class RecordingSession {
 
   private transition(newState: RecordingState): void {
     this.state = newState;
-    console.log("[RecordingSession] transition to:", newState.status);
     this.callbacks.onStateChange?.(newState);
   }
 

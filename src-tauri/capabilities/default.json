@@ -8,6 +8,7 @@
     "opener:default",
     "dialog:default",
     "fs:default",
-    "native-audio:default"
+    "native-audio:default",
+    "native-speech:default"
   ]
 }

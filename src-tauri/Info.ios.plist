@@ -4,5 +4,7 @@
 <dict>
   <key>NSMicrophoneUsageDescription</key>
   <string>Kannada Quest uses the microphone only while you record your pronunciation for listen-and-repeat practice. Recordings stay on your device.</string>
+  <key>NSSpeechRecognitionUsageDescription</key>
+  <string>Kannada Quest uses on-device speech recognition to transcribe your spoken pronunciation. Audio is processed on your device and never uploaded.</string>
 </dict>
 </plist>

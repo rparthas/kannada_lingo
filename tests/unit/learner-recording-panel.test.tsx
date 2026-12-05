@@ -35,12 +35,9 @@ afterEach(cleanup);
 async function recordOnce() {
   fireEvent.click(screen.getByRole("button", { name: "Record" }));
   await screen.findByRole("button", { name: "Stop" });
-  
-  // Verify stopRecording mock is called
   fireEvent.click(screen.getByRole("button", { name: "Stop" }));
-  
   // Wait for recording to complete and "Play my recording" to appear
-  await waitFor(() => screen.findByRole("button", { name: "Play my recording" }), { timeout: 2000 });
+  await screen.findByRole("button", { name: "Play my recording" });
   return screen.getByRole("button", { name: "Play my recording" });
 }
 
@@ -49,8 +46,6 @@ describe("LearnerRecordingPanel", () => {
     render(<LearnerRecordingPanel />);
 
     const play = await recordOnce();
-    console.log("startRecording calls:", audio.startRecording.mock.calls.length);
-    console.log("stopRecording calls:", audio.stopRecording.mock.calls.length);
     expect(audio.startRecording).toHaveBeenCalledTimes(1);
     expect(audio.stopRecording).toHaveBeenCalledTimes(1);
 
