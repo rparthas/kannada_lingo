@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ExerciseDto, LearningItemDto } from "../../services/api/tauri";
 import {
   evaluateKannadaRecall,
@@ -90,6 +90,18 @@ export function ExerciseRenderer({ exercise, onComplete }: Props) {
     () => (exercise.prompt.choices as string[] | undefined) ?? [],
     [exercise.prompt.choices],
   );
+
+  // Reset all exercise-specific state when exercise changes (e.g., moving to next question in Practice)
+  useEffect(() => {
+    setPending(null);
+    setRevealed(false);
+    setTextAnswer("");
+    setSelected(null);
+    setTiles(
+      (exercise.prompt.tiles as string[] | undefined)?.slice() ?? [],
+    );
+    setBuilt([]);
+  }, [exercise.id]);
 
   function queueResult(
     result: ExerciseResult,
@@ -366,6 +378,7 @@ export function ExerciseRenderer({ exercise, onComplete }: Props) {
     case "scripted_conversation":
       return (
         <ScriptedConversation
+          key={exercise.id}
           instruction={instruction}
           steps={(exercise.prompt.steps as ConversationStep[] | undefined) ?? []}
           onComplete={onComplete}

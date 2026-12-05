@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { ExerciseRenderer } from "../../src/components/exercises/ExerciseRenderer";
+import { act } from "react";
 import type { ExerciseDto, LearningItemDto } from "../../src/services/api/tauri";
 
 const item: LearningItemDto = {
@@ -10,6 +11,14 @@ const item: LearningItemDto = {
   transliteration: "dhanyavāda",
   englishMeaning: "Thank you",
   acceptedAnswers: ["thank you", "thanks"],
+};
+
+const item2: LearningItemDto = {
+  id: "item-sorry",
+  kannadaText: "ಕ್ಷಮಿಸಿ",
+  transliteration: "kṣamisi",
+  englishMeaning: "Sorry",
+  acceptedAnswers: ["sorry"],
 };
 
 function exercise(overrides: Partial<ExerciseDto> = {}): ExerciseDto {
@@ -23,6 +32,21 @@ function exercise(overrides: Partial<ExerciseDto> = {}): ExerciseDto {
       correct_index: 0,
     },
     learningItem: item,
+    ...overrides,
+  };
+}
+
+function exercise2(overrides: Partial<ExerciseDto> = {}): ExerciseDto {
+  return {
+    id: "exercise-2",
+    exerciseType: "kannada_to_english",
+    learningItemId: item2.id,
+    prompt: {
+      instruction: "What does this mean?",
+      choices: ["Sorry", "Thank you"],
+      correct_index: 0,
+    },
+    learningItem: item2,
     ...overrides,
   };
 }
@@ -74,5 +98,28 @@ describe("ExerciseRenderer submit slot", () => {
       isCorrect: true,
       response: { textAnswer: "dhanyavada" },
     });
+  });
+
+  it("resets to Check button when exercise prop changes after Continue", () => {
+    const onComplete = vi.fn();
+    const { rerender } = render(<ExerciseRenderer exercise={exercise()} onComplete={onComplete} />);
+
+    // Answer first exercise
+    fireEvent.click(screen.getByRole("button", { name: "Thank you" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+
+    expect(screen.getByRole("button", { name: "Continue" })).toBeTruthy();
+
+    // Click Continue to complete first exercise
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(onComplete).toHaveBeenCalledTimes(1);
+
+    // Change to second exercise (simulating PracticeScreen nextItem)
+    vi.clearAllMocks();
+    rerender(<ExerciseRenderer exercise={exercise2()} onComplete={onComplete} />);
+
+    // Should show Check button for new exercise, not Continue
+    expect(screen.queryByRole("button", { name: "Continue" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Check" })).toBeTruthy();
   });
 });
