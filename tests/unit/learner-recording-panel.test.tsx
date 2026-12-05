@@ -19,6 +19,7 @@ vi.mock("../../src/services/audio", () => ({
 import { LearnerRecordingPanel } from "../../src/components/audio/LearnerRecordingPanel";
 
 beforeEach(() => {
+  window.localStorage.clear();
   audio.startRecording.mockReset().mockResolvedValue(undefined);
   audio.stopRecording
     .mockReset()
@@ -63,6 +64,37 @@ describe("LearnerRecordingPanel", () => {
       (screen.getByRole("button", { name: "Play my recording" }) as HTMLButtonElement)
         .disabled,
     ).toBe(true);
+  });
+
+  it("preserves the last take when navigating away and back", async () => {
+    const { unmount } = render(<LearnerRecordingPanel />);
+
+    const play = await recordOnce();
+    expect((play as HTMLButtonElement).disabled).toBe(false);
+    unmount();
+
+    render(<LearnerRecordingPanel />);
+    const restored = await screen.findByRole("button", { name: "Play my recording" });
+    expect((restored as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(restored);
+    await waitFor(() =>
+      expect(audio.playLearnerRecording).toHaveBeenCalledWith("/docs/take-1.m4a"),
+    );
+  });
+
+  it("surfaces an interrupted take as playable once the native layer reports it", async () => {
+    audio.getInterruptedRecording.mockResolvedValue({
+      filePath: "/docs/interrupted.m4a",
+      durationMs: 900,
+    });
+    render(<LearnerRecordingPanel />);
+
+    const play = await screen.findByRole("button", { name: "Play my recording" });
+    expect((play as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(play);
+    await waitFor(() =>
+      expect(audio.playLearnerRecording).toHaveBeenCalledWith("/docs/interrupted.m4a"),
+    );
   });
 
   it("shows the native permission guidance and keeps the panel usable", async () => {

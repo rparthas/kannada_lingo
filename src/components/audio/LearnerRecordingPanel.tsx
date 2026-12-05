@@ -8,13 +8,40 @@ interface Props {
   testAudioService?: ReturnType<typeof getAudioService>;
 }
 
+const LAST_TAKE_STORAGE_KEY = "kannada_quest.learner_recording.last_path";
+
+function loadPersistedTakePath(): string | null {
+  try {
+    return window.localStorage.getItem(LAST_TAKE_STORAGE_KEY);
+  } catch {
+    // Storage unavailable — navigation preservation is best-effort.
+    return null;
+  }
+}
+
+function persistTakePath(path: string | null): void {
+  try {
+    if (path) {
+      window.localStorage.setItem(LAST_TAKE_STORAGE_KEY, path);
+    } else {
+      window.localStorage.removeItem(LAST_TAKE_STORAGE_KEY);
+    }
+  } catch {
+    // Best-effort persistence; navigation preservation is best-effort.
+  }
+}
+
 export function LearnerRecordingPanel({ onRecorded, testAudioService }: Props) {
   const audioService = testAudioService ?? getAudioService();
   const sessionRef = useRef<RecordingSession | null>(null);
   const [state, setState] = useState<RecordingState>({ status: "idle" });
   const [message, setMessage] = useState<string | null>(null);
-  const [lastPath, setLastPath] = useState<string | null>(null);
+  const [lastPath, setLastPath] = useState<string | null>(() => loadPersistedTakePath());
   const cleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    persistTakePath(lastPath);
+  }, [lastPath]);
 
   useEffect(() => {
     const session = new RecordingSession({

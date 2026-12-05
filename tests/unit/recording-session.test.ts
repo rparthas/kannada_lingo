@@ -73,4 +73,28 @@ describe("RecordingSession", () => {
     // State should still be recording until stopRecording is called
     expect(session.getState().status).toBe("recording");
   });
+
+  it("cleans up orphaned learner takes older than the retention window", async () => {
+    const stalePath = "/docs/learner_1000_stale.m4a";
+    const recentPath = `/docs/learner_${Date.now()}_recent.m4a`;
+    const listFn = vi.fn().mockResolvedValue([stalePath, recentPath]);
+    const deleteFn = vi.fn().mockResolvedValue(undefined);
+
+    const cleaned = await RecordingSession.cleanupOrphanedTakes(listFn, deleteFn, 7 * 24 * 60 * 60 * 1000);
+
+    expect(cleaned).toBe(1);
+    expect(deleteFn).toHaveBeenCalledWith(stalePath);
+    expect(deleteFn).not.toHaveBeenCalledWith(recentPath);
+  });
+
+  it("keeps takes within the retention window", async () => {
+    const recentPath = `/docs/learner_${Date.now()}_recent.m4a`;
+    const listFn = vi.fn().mockResolvedValue([recentPath]);
+    const deleteFn = vi.fn().mockResolvedValue(undefined);
+
+    const cleaned = await RecordingSession.cleanupOrphanedTakes(listFn, deleteFn, 7 * 24 * 60 * 60 * 1000);
+
+    expect(cleaned).toBe(0);
+    expect(deleteFn).not.toHaveBeenCalled();
+  });
 });
