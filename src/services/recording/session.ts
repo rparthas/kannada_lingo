@@ -36,7 +36,12 @@ export class RecordingSession {
   }
 
   canRecord(): boolean {
-    return this.state.status === "idle" || this.state.status === "completed";
+    // "error" is retryable: a permission denial or failed start must not trap the learner.
+    return (
+      this.state.status === "idle" ||
+      this.state.status === "completed" ||
+      this.state.status === "error"
+    );
   }
 
   async startRecording(startFn: () => Promise<void>): Promise<void> {

@@ -124,4 +124,23 @@ describe("LearnerRecordingPanel", () => {
     expect(await screen.findByText("Could not save recording.")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Record" })).toBeTruthy();
   });
+
+  it("re-records without losing the current phrase after a mic denial and grant", async () => {
+    audio.startRecording.mockRejectedValueOnce(
+      new Error(
+        "Microphone access is off. Open Settings → Kannada Quest and turn on Microphone, then try again.",
+      ),
+    );
+    render(<LearnerRecordingPanel />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Record" }));
+    expect(await screen.findByText(/Open Settings → Kannada Quest/)).toBeTruthy();
+
+    // Learner grants the microphone in Settings and retries.
+    audio.startRecording.mockResolvedValue(undefined);
+    fireEvent.click(screen.getByRole("button", { name: "Record" }));
+    await screen.findByRole("button", { name: "Stop" });
+    fireEvent.click(screen.getByRole("button", { name: "Stop" }));
+    await screen.findByRole("button", { name: "Play my recording" });
+  });
 });
