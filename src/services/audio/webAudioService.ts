@@ -149,6 +149,22 @@ export class WebAudioService implements AudioService {
     activeAudio = el;
     await playAudioElement(el);
   }
+
+  async deleteRecording(filePath: string): Promise<void> {
+    // Web: revoke object URL if it's a blob URL
+    if (filePath.startsWith("blob:")) {
+      URL.revokeObjectURL(filePath);
+    }
+  }
+
+  async listRecordings(): Promise<string[]> {
+    // Web: no persistent storage
+    return [];
+  }
+
+  async getInterruptedRecording(): Promise<{ filePath: string; durationMs: number } | null> {
+    return null;
+  }
 }
 
 export function assetRefFromDto(

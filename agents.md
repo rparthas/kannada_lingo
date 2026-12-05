@@ -29,6 +29,23 @@ npm run test:watch
 - Prefer composition over inheritance
 - Keep components focused on single responsibility
 
+## GitHub Issue Workflow
+
+All work follows from GitHub issues:
+
+1. **Fetch issue details** using `gh issue view <number>`
+2. **Read acceptance criteria** and create a test plan
+3. **Write failing tests first** (TDD Red phase)
+4. **Implement** to make tests pass (TDD Green phase)
+5. **Refactor** if needed (TDD Refactor phase)
+6. **Run full test suite** to ensure no regressions
+7. **Mark issue as done** using `gh issue close <number>` with evidence comment
+
+### Issue Tracking
+- Issues are the source of truth for scope and acceptance criteria
+- Do not duplicate issue status in docs — link to the issue instead
+- Close only when every acceptance criterion is checked with evidence
+
 ## Navigation Flow
 
 ### Exercise Flow
