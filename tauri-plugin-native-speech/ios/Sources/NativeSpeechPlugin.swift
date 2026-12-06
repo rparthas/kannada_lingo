@@ -55,14 +55,14 @@ private class NativeSpeechPlugin: Plugin {
         case .authorized:
           self.startRecognition(invoke, phrase: args.phrase, language: args.language)
         case .denied:
-          self.resolveResult(invoke, RecognitionResultPayload(
+          self.resolveResult(invoke, payload: RecognitionResultPayload(
             transcript: "",
             confidence: nil,
             status: "unavailable",
             errorCode: "permission_denied"
           ))
         default:
-          self.resolveResult(invoke, RecognitionResultPayload(
+          self.resolveResult(invoke, payload: RecognitionResultPayload(
             transcript: "",
             confidence: nil,
             status: "unavailable",
@@ -81,10 +81,10 @@ private class NativeSpeechPlugin: Plugin {
     cancelActiveTask()
 
     let localeIdentifier = language ?? "kn-IN"
-    guard let locale = Locale(identifier: localeIdentifier),
-      let recognizer = SFSpeechRecognizer(locale: locale),
+    let locale = Locale(identifier: localeIdentifier)
+    guard let recognizer = SFSpeechRecognizer(locale: locale),
       recognizer.supportsOnDeviceRecognition else {
-      resolveResult(invoke, RecognitionResultPayload(
+      resolveResult(invoke, payload: RecognitionResultPayload(
         transcript: "",
         confidence: nil,
         status: "unavailable",
@@ -100,7 +100,7 @@ private class NativeSpeechPlugin: Plugin {
         guard let self = self else { return }
         self.activeTask = nil
         if let error = error {
-          self.resolveResult(invoke, RecognitionResultPayload(
+          self.resolveResult(invoke, payload: RecognitionResultPayload(
             transcript: "",
             confidence: nil,
             status: "unavailable",
@@ -109,7 +109,7 @@ private class NativeSpeechPlugin: Plugin {
           return
         }
         guard let result = result else {
-          self.resolveResult(invoke, RecognitionResultPayload(
+          self.resolveResult(invoke, payload: RecognitionResultPayload(
             transcript: "",
             confidence: nil,
             status: "unavailable",
@@ -118,9 +118,9 @@ private class NativeSpeechPlugin: Plugin {
           return
         }
         let best = result.bestTranscription
-        self.resolveResult(invoke, RecognitionResultPayload(
+        self.resolveResult(invoke, payload: RecognitionResultPayload(
           transcript: best.formattedString,
-          confidence: best.confidence,
+          confidence: nil,
           status: "recognized",
           errorCode: nil
         ))

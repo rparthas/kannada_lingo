@@ -54,7 +54,7 @@ class NativeAudioPlugin: Plugin {
     try session.setCategory(
       .playAndRecord,
       mode: .spokenAudio,
-      options: [.defaultToSpeaker, .allowBluetooth],
+      options: [.defaultToSpeaker, .allowBluetoothHFP],
     )
     try session.setActive(true)
   }
@@ -181,7 +181,7 @@ class NativeAudioPlugin: Plugin {
     let durationMs = Int(recordedSeconds * 1000)
 
     // Return partial recording to caller via callback
-    let payload = RecordingResultPayload(
+    let _payload = RecordingResultPayload(
       filePath: recorder.url.path,
       durationMs: max(durationMs, 0),
     )
@@ -201,7 +201,7 @@ class NativeAudioPlugin: Plugin {
   private func notifyInterruption(_ reason: String) {
     interruptionCallback?(reason)
     // Also emit event to JS
-    emit("audioInterruption", ["reason": reason])
+    trigger("audioInterruption", data: ["reason": reason])
   }
 
   // MARK: - Plugin Commands
