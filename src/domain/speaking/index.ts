@@ -14,3 +14,5 @@ export {
   selfRatingToReviewGrade,
 } from "./grade";
 export type { SpeakingPhase, SpeakingSelfRating } from "./types";
+export { speakingAttemptRecordInput } from "./attemptRecord";
+export type { SpeakingAttemptRecordInput } from "./attemptRecord";

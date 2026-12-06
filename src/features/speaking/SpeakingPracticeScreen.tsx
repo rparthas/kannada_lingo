@@ -6,6 +6,7 @@ import {
   completePhrase,
   createSpeakingSession,
   requestRetry,
+  speakingAttemptRecordInput,
   takeSaved,
   type SpeakingSessionState,
 } from "../../domain/speaking";
@@ -14,6 +15,7 @@ import {
   type SpeakingSelfRating,
 } from "../../domain/speaking";
 import { scheduleReview, type ReviewGrade } from "../../domain/revision/sm2";
+import type { SpeechEvaluationResult } from "../../domain/speech/evaluate";
 import { xpForExercise } from "../../domain/progress/xp";
 import { tauriApi, type ReviewQueueItem } from "../../services/api/tauri";
 
@@ -40,7 +42,7 @@ export function SpeakingPracticeScreen() {
   }, []);
 
   const persistAttempt = useCallback(
-    async (grade: number, revealedText: string) => {
+    async (grade: number, revealedText: string, evaluation?: SpeechEvaluationResult) => {
       if (!active) return;
       const prior = await tauriApi.getItemScheduleState(active.learningItemId);
       const schedule = scheduleReview(
@@ -64,15 +66,16 @@ export function SpeakingPracticeScreen() {
         repetitions: schedule.repetitions,
         masteryStatus: schedule.masteryStatus,
       });
-      await tauriApi.recordSpeakingAttempt({
-        learningItemId: active.learningItemId,
-        sessionId: session.sessionId,
-        takeId: session.takeId,
-        selfRating: grade,
-        revealedText,
-        transcript: null,
-        confidence: null,
-      });
+      await tauriApi.recordSpeakingAttempt(
+        speakingAttemptRecordInput({
+          learningItemId: active.learningItemId,
+          sessionId: session.sessionId,
+          takeId: session.takeId,
+          selfRating: grade,
+          revealedText,
+          evaluation,
+        }),
+      );
     },
     [active, session],
   );

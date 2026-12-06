@@ -90,6 +90,19 @@ export interface BackupManifest {
   databaseChecksumSha256: string;
 }
 
+/** Input for the record_speaking_attempt command (camelCase keys). */
+export interface RecordSpeakingAttemptInput {
+  learningItemId: string;
+  sessionId: string;
+  takeId?: string | null;
+  selfRating: number;
+  revealedText: string;
+  transcript?: string | null;
+  confidence?: number | null;
+  status?: string | null;
+  evaluationJson?: string | null;
+}
+
 export interface SpeakingAttempt {
   id: string;
   learningItemId: string;
@@ -99,6 +112,10 @@ export interface SpeakingAttempt {
   revealedText: string;
   transcript?: string | null;
   confidence?: number | null;
+  /** Evaluation status: match | near | mismatch | unusable */
+  status?: string | null;
+  /** Serialized SpeechEvaluationResult for this attempt. */
+  evaluationJson?: string | null;
   attemptedAt: string;
 }
 
@@ -163,7 +180,7 @@ export const tauriApi = {
     invoke<AudioAssetDto[]>("list_audio_assets", { learningItemId }),
   recordExerciseAttempt: (input: Record<string, unknown>) =>
     invoke("record_exercise_attempt", { input }),
-  recordSpeakingAttempt: (input: Record<string, unknown>) =>
+  recordSpeakingAttempt: (input: RecordSpeakingAttemptInput) =>
     invoke("record_speaking_attempt", { input }),
   listSpeakingAttempts: (learningItemId: string) =>
     invoke<SpeakingAttempt[]>("list_speaking_attempts", { learningItemId }),

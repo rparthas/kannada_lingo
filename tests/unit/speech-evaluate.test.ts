@@ -74,10 +74,11 @@ describe("speech evaluate", () => {
     expect(result.wordDiff?.missing).toContain("ನಿಮ್ಮ");
   });
 
-  it("evaluates word-order variation for short phrases as match", () => {
-    // Short phrases with 2-3 words - order shouldn't matter for "near"
+  it("evaluates word-order variation for short phrases without mismatch", () => {
+    // Short phrases with 2-3 words - order shouldn't produce a mismatch.
     const result = evaluateSpeech("ನಿಮ್ಮ ಧನ್ಯವಾದ", { canonical: "ಧನ್ಯವಾದ ನಿಮ್ಮ", transliteration: "dhanyavāda nimma", acceptedAnswers: [] });
     expect(["match", "near"]).toContain(result.status);
+    expect(result.status).not.toBe("mismatch");
   });
 
   it("evaluates empty transcript as unusable", () => {
@@ -94,6 +95,14 @@ describe("speech evaluate", () => {
     const result = evaluateSpeech("", { canonical, transliteration, acceptedAnswers });
     expect(result.status).toBe("unusable");
     // The caller should check status and skip SM-2/XP update
+  });
+
+  it("evaluates the typed fallback answer with the same rules", () => {
+    // The typed fallback reaches the same evaluation path: a typed answer
+    // is matched against the accepted answers like a spoken transcript.
+    const input = { canonical: "ಧನ್ಯವಾದ", transliteration: "dhanyavāda", acceptedAnswers: ["thank you", "thanks"] };
+    const typed = evaluateSpeech("thanks", input);
+    expect(typed.status).toBe("match");
   });
 });
 
