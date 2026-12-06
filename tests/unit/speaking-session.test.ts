@@ -110,3 +110,42 @@ describe("Speaking grade mapping", () => {
     expect(gradeFromSpeakingOutcome({ evaluationStatus: "match" })).toBe(4);
   });
 });
+
+describe("SpeakingSession take association", () => {
+  it("transitions intro -> replay when the first audio-first take is saved", () => {
+    let state = createSpeakingSession("session-1", 5);
+    state = takeSaved(state, "/docs/take-1.m4a");
+    expect(state.phase).toBe("replay");
+    expect(state.takeId).toBe("/docs/take-1.m4a");
+  });
+
+  it("records the take id when a take is saved with a file path", () => {
+    let state = createSpeakingSession("session-1", 5);
+    state = beginPhraseRecording(state);
+    state = takeSaved(state, "/docs/take-1.m4a");
+    expect(state.phase).toBe("replay");
+    expect(state.takeId).toBe("/docs/take-1.m4a");
+  });
+
+  it("keeps the current take id when takeSaved is called without one", () => {
+    let state = createSpeakingSession("session-1", 5);
+    state = beginPhraseRecording(state);
+    state = takeSaved(state, "/docs/take-1.m4a");
+    state = requestRetry(state);
+    state = beginRetryRecording(state);
+    state = takeSaved(state);
+    expect(state.phase).toBe("replay");
+    expect(state.takeId).toBe("/docs/take-1.m4a");
+  });
+
+  it("returns to replay with the new take id when a re-take is saved during retry", () => {
+    let state = createSpeakingSession("session-1", 5);
+    state = beginPhraseRecording(state);
+    state = takeSaved(state, "/docs/take-1.m4a");
+    state = requestRetry(state);
+    // Phase "retry": the panel is shown again for a re-record.
+    state = takeSaved(state, "/docs/take-2.m4a");
+    expect(state.phase).toBe("replay");
+    expect(state.takeId).toBe("/docs/take-2.m4a");
+  });
+});

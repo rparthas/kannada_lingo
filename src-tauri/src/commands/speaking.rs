@@ -46,10 +46,10 @@ fn insert_speaking_attempt_row(
             &Uuid::new_v4().to_string(),
             &input.learning_item_id,
             &input.session_id,
-            input.take_id.as_deref().unwrap_or(""),
+            input.take_id.as_deref(),
             &input.self_rating,
             &input.revealed_text,
-            input.transcript.as_deref().unwrap_or(""),
+            input.transcript.as_deref(),
             input.confidence,
             input.status.as_deref(),
             input.evaluation_json.as_deref(),
@@ -136,7 +136,7 @@ mod tests {
     let input = RecordSpeakingAttemptInput {
       learning_item_id: "item-1".to_string(),
       session_id: "session-1".to_string(),
-      take_id: None,
+      take_id: Some("take-1".to_string()),
       self_rating: 4,
       revealed_text: "ಧನ್ಯವಾದ".to_string(),
       transcript: Some("ಧನ್ಯವಾದ".to_string()),
@@ -151,6 +151,7 @@ mod tests {
     let rows = list_speaking_attempt_rows(&conn, "item-1").unwrap();
     assert_eq!(rows.len(), 1);
     let row = &rows[0];
+    assert_eq!(row.take_id.as_deref(), Some("take-1"));
     assert_eq!(row.transcript.as_deref(), Some("ಧನ್ಯವಾದ"));
     assert_eq!(row.confidence, Some(0.9));
     assert_eq!(row.status.as_deref(), Some("match"));
@@ -180,5 +181,7 @@ mod tests {
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].status, None);
     assert_eq!(rows[0].evaluation_json, None);
+    assert_eq!(rows[0].take_id, None);
+    assert_eq!(rows[0].transcript, None);
   }
 }

@@ -30,7 +30,6 @@ export function SpeakingPracticeScreen() {
   const [session, setSession] = useState<SpeakingSessionState>(() =>
     createSpeakingSession(`speaking-${Date.now()}`, 5),
   );
-  const [phase, setPhase] = useState<string>(session.phase);
   const [queue, setQueue] = useState<ReviewQueueItem[]>([]);
   const [active, setActive] = useState<ReviewQueueItem | null>(null);
 
@@ -80,20 +79,12 @@ export function SpeakingPracticeScreen() {
     [active, session],
   );
 
-  const handleTakeSaved = useCallback(() => {
-    setSession((current) => {
-      const next = takeSaved(current);
-      setPhase(next.phase);
-      return next;
-    });
+  const handleTakeSaved = useCallback((filePath?: string) => {
+    setSession((current) => takeSaved(current, filePath));
   }, []);
 
   const handleRetry = useCallback(() => {
-    setSession((current) => {
-      const next = requestRetry(current);
-      setPhase(next.phase);
-      return next;
-    });
+    setSession((current) => requestRetry(current));
   }, []);
 
   const handleRate = useCallback(
@@ -102,11 +93,9 @@ export function SpeakingPracticeScreen() {
       const revealedText = active?.kannadaText ?? "";
       const after = completePhrase(session);
       setSession(after);
-      setPhase(after.phase);
       await persistAttempt(grade, revealedText);
       const advanced = advanceToNextPhrase(after);
       setSession(advanced);
-      setPhase(advanced.phase);
       const index = queue.findIndex((item) => item.learningItemId === active?.learningItemId);
       setActive(queue[index + 1] ?? null);
     },
@@ -124,7 +113,7 @@ export function SpeakingPracticeScreen() {
     );
   }
 
-  const revealed = phase === "replay" || phase === "rate" || phase === "complete";
+  const revealed = session.phase === "replay" || session.phase === "rate" || session.phase === "complete";
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-28 pt-4">
@@ -133,14 +122,14 @@ export function SpeakingPracticeScreen() {
         Phrase {session.phraseIndex + 1} of {session.totalPhrases} · {active.englishMeaning}
       </p>
 
-      {(phase === "intro" || phase === "retry" || phase === "recording") && (
+      {(session.phase === "intro" || session.phase === "retry" || session.phase === "recording") && (
         <section className="mt-6 rounded-2xl bg-white p-5 ring-1 ring-stone-200">
           {/* Audio-first phase: no script/transliteration until the take is reviewed (#12). */}
           <LearnerRecordingPanel onRecorded={handleTakeSaved} />
         </section>
       )}
 
-      {phase === "replay" && (
+      {session.phase === "replay" && (
         <section className="mt-6 space-y-4 rounded-2xl bg-white p-5 ring-1 ring-stone-200">
           <button
             type="button"
@@ -159,7 +148,7 @@ export function SpeakingPracticeScreen() {
         </section>
       )}
 
-      {phase === "rate" && (
+      {session.phase === "rate" && (
         <section className="mt-6 space-y-4 rounded-2xl bg-white p-5 ring-1 ring-stone-200">
           <p className="text-sm text-stone-600">How did that feel?</p>
           <div className="flex flex-wrap gap-2">
@@ -177,7 +166,7 @@ export function SpeakingPracticeScreen() {
         </section>
       )}
 
-      {phase === "complete" && (
+      {session.phase === "complete" && (
         <section className="mt-6 space-y-4 rounded-2xl bg-white p-5 ring-1 ring-stone-200">
           <button
             type="button"

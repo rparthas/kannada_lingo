@@ -16,10 +16,27 @@ export function beginPhraseRecording(state: SpeakingSessionState): SpeakingSessi
   return { ...state, phase: "recording" };
 }
 
-/** recording -> replay : stop succeeded and the take is ready to play. */
-export function takeSaved(state: SpeakingSessionState): SpeakingSessionState {
-  if (state.phase !== "recording") return state;
-  return { ...state, phase: "replay" };
+/**
+ * intro/recording -> replay : stop succeeded and the take is ready to play.
+ * retry -> replay : a re-take during the retry phase replaces the current take.
+ * The audio-first speaking screen keeps the session in `intro` while the
+ * learner records (the panel records on demand), so `intro` also moves to
+ * `replay` once a take is saved.
+ * When `takeId` is provided (the recorded take's file path), it becomes the
+ * identifier of the take currently associated with the phrase.
+ */
+export function takeSaved(
+  state: SpeakingSessionState,
+  takeId?: string | null,
+): SpeakingSessionState {
+  if (
+    state.phase !== "intro" &&
+    state.phase !== "recording" &&
+    state.phase !== "retry"
+  ) {
+    return state;
+  }
+  return { ...state, phase: "replay", takeId: takeId ?? state.takeId };
 }
 
 /** replay -> retry : learner chose to re-record the same phrase. */
