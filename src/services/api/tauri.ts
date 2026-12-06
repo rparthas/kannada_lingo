@@ -90,6 +90,18 @@ export interface BackupManifest {
   databaseChecksumSha256: string;
 }
 
+export interface SpeakingAttempt {
+  id: string;
+  learningItemId: string;
+  sessionId: string;
+  takeId?: string | null;
+  selfRating: number;
+  revealedText: string;
+  transcript?: string | null;
+  confidence?: number | null;
+  attemptedAt: string;
+}
+
 export interface BackupExportResult {
   path: string;
   manifest: BackupManifest;
@@ -151,6 +163,10 @@ export const tauriApi = {
     invoke<AudioAssetDto[]>("list_audio_assets", { learningItemId }),
   recordExerciseAttempt: (input: Record<string, unknown>) =>
     invoke("record_exercise_attempt", { input }),
+  recordSpeakingAttempt: (input: Record<string, unknown>) =>
+    invoke("record_speaking_attempt", { input }),
+  listSpeakingAttempts: (learningItemId: string) =>
+    invoke<SpeakingAttempt[]>("list_speaking_attempts", { learningItemId }),
   completeLesson: (lessonId: string, xpEarned: number) =>
     invoke("complete_lesson", { lessonId, xpEarned }),
   getReviewQueue: () => invoke<ReviewQueueItem[]>("get_review_queue"),

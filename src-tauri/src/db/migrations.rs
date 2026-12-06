@@ -1,10 +1,11 @@
 use rusqlite::Connection;
 
-pub const LATEST_VERSION: i32 = 3;
+pub const LATEST_VERSION: i32 = 4;
 
 const MIGRATION_001: &str = include_str!("../../migrations/001_initial.sql");
 const MIGRATION_002: &str = include_str!("../../migrations/002_item_repetitions.sql");
 const MIGRATION_003: &str = include_str!("../../migrations/003_audio_tts_source.sql");
+const MIGRATION_004: &str = include_str!("../../migrations/004_speaking_attempts.sql");
 
 pub fn run(conn: &Connection) -> Result<(), String> {
     let current: i32 = conn
@@ -49,6 +50,16 @@ pub fn run(conn: &Connection) -> Result<(), String> {
             .map_err(|e| format!("migration 003 failed: {e}"))?;
         conn.execute(
             "INSERT OR IGNORE INTO schema_migrations (version) VALUES (3)",
+            [],
+        )
+        .map_err(|e| e.to_string())?;
+    }
+
+    if current < 4 {
+        conn.execute_batch(MIGRATION_004)
+            .map_err(|e| format!("migration 004 failed: {e}"))?;
+        conn.execute(
+            "INSERT OR IGNORE INTO schema_migrations (version) VALUES (4)",
             [],
         )
         .map_err(|e| e.to_string())?;

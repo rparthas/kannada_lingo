@@ -13,6 +13,7 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_native_audio::init())
+        .plugin(tauri_plugin_native_speech::init())
         .setup(|app| {
             let data_dir = app
                 .path()
@@ -39,6 +40,8 @@ pub fn run() {
             commands::resolve_resource_path,
             commands::write_learner_recording,
             commands::record_exercise_attempt,
+            commands::record_speaking_attempt,
+            commands::list_speaking_attempts,
             commands::complete_lesson,
             commands::get_review_queue,
             commands::get_progress_stats,

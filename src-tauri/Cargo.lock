@@ -2109,6 +2109,7 @@ dependencies = [
  "tauri-plugin-dialog",
  "tauri-plugin-fs",
  "tauri-plugin-native-audio",
+ "tauri-plugin-native-speech",
  "tauri-plugin-opener",
  "uuid",
  "zip",
@@ -4012,6 +4013,16 @@ dependencies = [
 
 [[package]]
 name = "tauri-plugin-native-audio"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "tauri",
+ "tauri-plugin",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "tauri-plugin-native-speech"
 version = "0.1.0"
 dependencies = [
  "serde",

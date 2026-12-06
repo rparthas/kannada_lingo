@@ -3,16 +3,6 @@
 "$schema" = "../../schemas/schema.json"
 
 [[permission]]
-identifier = "allow-is-available"
-description = "Enables the is_available command without any pre-configured scope."
-commands.allow = ["is_available"]
-
-[[permission]]
-identifier = "deny-is-available"
-description = "Denies the is_available command without any pre-configured scope."
-commands.deny = ["is_available"]
-
-[[permission]]
 identifier = "allow-recognize"
 description = "Enables the recognize command without any pre-configured scope."
 commands.allow = ["recognize"]
