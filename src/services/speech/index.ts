@@ -3,13 +3,7 @@ import { NativeIosSpeechService } from "./nativeSpeechService";
 import { StubSpeechService } from "./stubSpeechService";
 import { WebSpeechService } from "./webSpeechService";
 import { resolveSpeechServiceKind, type SpeechServiceKind } from "./platform";
-import type {
-  RecognizeSpeechOptions,
-  SpeechRecognitionAvailability,
-  SpeechRecognitionResult,
-  SpeechRecognizer,
-  SpeechRecognizerKind,
-} from "./types";
+import type { SpeechRecognizer } from "./types";
 
 let singleton: SpeechRecognizer | null = null;
 
@@ -35,10 +29,18 @@ export function resetSpeechServiceForTests(): void {
 }
 
 export { NativeIosSpeechService, StubSpeechService, WebSpeechService };
+export { requiresOnDeviceRecognition } from "./nativeSpeechPolicy";
+export {
+  normalizeSpeechRecognitionResult,
+  resultFromNativeError,
+  typedFallback,
+  typedFallbackForReason,
+} from "./fallback";
 export type {
   RecognizeSpeechOptions,
   SpeechRecognitionAvailability,
+  SpeechRecognitionErrorCode,
   SpeechRecognitionResult,
   SpeechRecognizer,
   SpeechRecognizerKind,
-};
+} from "./types";

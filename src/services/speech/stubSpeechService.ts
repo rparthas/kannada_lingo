@@ -3,6 +3,7 @@ import type {
   SpeechRecognitionResult,
   SpeechRecognizer,
 } from "./types";
+import { typedFallback } from "./fallback";
 
 /**
  * Default speech recognizer used on desktop and in unit tests.
@@ -18,6 +19,6 @@ export class StubSpeechService implements SpeechRecognizer {
 
   async recognize(): Promise<SpeechRecognitionResult> {
     // Typed fallback — never throw; the UI offers typing instead.
-    return { transcript: "", status: "unavailable", errorCode: "on_device_unavailable" };
+    return typedFallback("on_device_unavailable");
   }
 }

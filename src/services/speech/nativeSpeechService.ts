@@ -3,9 +3,14 @@ import type {
   RecognizeSpeechOptions,
   SpeechRecognitionAvailability,
   SpeechRecognitionResult,
-  SpeechRecognitionUnavailableReason,
   SpeechRecognizer,
+  SpeechRecognitionUnavailableReason,
 } from "./types";
+import {
+  normalizeSpeechRecognitionResult,
+  resultFromNativeError,
+  typedFallbackForReason,
+} from "./fallback";
 
 async function invokeNative<T>(command: string, args: Record<string, unknown> = {}): Promise<T> {
   return invoke<T>(`plugin:native-speech|${command}`, args);
@@ -19,24 +24,43 @@ export class NativeIosSpeechService implements SpeechRecognizer {
   readonly kind = "native-speech" as const;
 
   async isAvailable(): Promise<SpeechRecognitionAvailability> {
-    const result = await invokeNative<{ available: boolean; reason?: string }>(
-      "is_available",
-    );
-    if (result.available) {
-      return { available: true };
+    try {
+      const result = await invokeNative<{ available: boolean; reason?: string }>(
+        "is_available",
+      );
+      if (result?.available) {
+        return { available: true };
+      }
+      const reason = result?.reason as SpeechRecognitionUnavailableReason | undefined;
+      return { available: false, reason: reason ?? "on_device_unavailable" };
+    } catch {
+      // The native layer is unreachable; degrade to the typed fallback.
+      return { available: false, reason: "unknown" };
     }
-    const reason = result.reason as SpeechRecognitionUnavailableReason | undefined;
-    return { available: false, reason: reason ?? "on_device_unavailable" };
   }
 
   async recognize(
     phrase: string,
     options?: RecognizeSpeechOptions,
   ): Promise<SpeechRecognitionResult> {
-    const result = await invokeNative<SpeechRecognitionResult>("recognize", {
-      phrase,
-      language: options?.language,
-    });
-    return result;
+    try {
+      const result = await invokeNative<SpeechRecognitionResult>("recognize", {
+        phrase,
+        language: options?.language,
+      });
+      return normalizeSpeechRecognitionResult(result);
+    } catch (error) {
+      // The native layer rejected the request. Find the failure mode from
+      // availability so permission/model problems surface as typed fallbacks.
+      try {
+        const availability = await this.isAvailable();
+        if (!availability.available) {
+          return typedFallbackForReason(availability.reason);
+        }
+      } catch {
+        // Availability probing failed too; map the error message instead.
+      }
+      return resultFromNativeError(error);
+    }
   }
 }

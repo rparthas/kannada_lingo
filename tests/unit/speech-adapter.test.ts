@@ -8,10 +8,20 @@ vi.mock("@tauri-apps/api/core", () => ({
   isTauri: () => false,
 }));
 
-import { getSpeechService, resetSpeechServiceForTests } from "../../src/services/speech";
+import {
+  getSpeechService,
+  resetSpeechServiceForTests,
+  requiresOnDeviceRecognition,
+} from "../../src/services/speech";
 import { resolveSpeechServiceKind, type SpeechServiceKind } from "../../src/services/speech/platform";
 import { NativeIosSpeechService } from "../../src/services/speech/nativeSpeechService";
 import { StubSpeechService } from "../../src/services/speech/stubSpeechService";
+
+describe("service index exports", () => {
+  it("re-exports the on-device policy flag", () => {
+    expect(requiresOnDeviceRecognition).toBe(true);
+  });
+});
 
 describe("resolveSpeechServiceKind", () => {
   const cases: Array<{
@@ -105,5 +115,163 @@ describe("NativeIosSpeechService", () => {
       phrase: "ನಮಸ್ತೊಂದಿಗಿರಿ",
       language: "kn-IN",
     });
+  });
+});
+
+describe("NativeIosSpeechService failure modes map to typed fallbacks", () => {
+  const service = new NativeIosSpeechService();
+
+  beforeEach(() => {
+    invokeMock.mockReset();
+  });
+
+  it("reports unknown availability when the native plugin call fails", async () => {
+    invokeMock.mockRejectedValue(new Error("plugin unavailable"));
+
+    await expect(service.isAvailable()).resolves.toEqual({
+      available: false,
+      reason: "unknown",
+    });
+  });
+
+  it("maps a permission_denied availability reason", async () => {
+    invokeMock.mockResolvedValue({ available: false, reason: "permission_denied" });
+
+    await expect(service.isAvailable()).resolves.toEqual({
+      available: false,
+      reason: "permission_denied",
+    });
+  });
+
+  it("returns a typed permission_denied fallback when recognition fails after permission denial", async () => {
+    invokeMock.mockImplementation(async (cmd: string) => {
+      if (cmd === "plugin:native-speech|is_available") {
+        return { available: false, reason: "permission_denied" };
+      }
+      throw new Error("Speech recognition permission denied");
+    });
+
+    await expect(service.recognize("ನಮಸ್ತೊಂದಿಗಿರಿ")).resolves.toEqual({
+      transcript: "",
+      status: "unavailable",
+      errorCode: "permission_denied",
+    });
+  });
+
+  it("returns a typed on_device_unavailable fallback when the kn-IN model is unavailable", async () => {
+    invokeMock.mockImplementation(async (cmd: string) => {
+      if (cmd === "plugin:native-speech|is_available") {
+        return { available: false, reason: "on_device_unavailable" };
+      }
+      throw new Error("on-device recognizer unavailable");
+    });
+
+    await expect(service.recognize("ನಮಸ್ತೊಂದಿಗಿರಿ")).resolves.toEqual({
+      transcript: "",
+      status: "unavailable",
+      errorCode: "on_device_unavailable",
+    });
+  });
+
+  it("maps a thrown busy error to a typed audio_engine_busy fallback", async () => {
+    invokeMock.mockImplementation(async (cmd: string) => {
+      if (cmd === "plugin:native-speech|is_available") return { available: true };
+      throw new Error("Speech engine is busy");
+    });
+
+    await expect(service.recognize("ನಮಸ್ತೊಂದಿಗಿರಿ")).resolves.toEqual({
+      transcript: "",
+      status: "unavailable",
+      errorCode: "audio_engine_busy",
+    });
+  });
+
+  it("maps a thrown no-speech error to a typed no_speech_detected fallback", async () => {
+    invokeMock.mockImplementation(async (cmd: string) => {
+      if (cmd === "plugin:native-speech|is_available") return { available: true };
+      throw new Error("No speech detected");
+    });
+
+    await expect(service.recognize("ನಮಸ್ತೊಂದಿಗಿರಿ")).resolves.toEqual({
+      transcript: "",
+      status: "unavailable",
+      errorCode: "no_speech_detected",
+    });
+  });
+
+  it("maps a thrown language error to a typed language_unavailable fallback", async () => {
+    invokeMock.mockImplementation(async (cmd: string) => {
+      if (cmd === "plugin:native-speech|is_available") return { available: true };
+      throw new Error("Language not supported for kn-IN");
+    });
+
+    await expect(service.recognize("ನಮಸ್ತೊಂದಿಗಿರಿ")).resolves.toEqual({
+      transcript: "",
+      status: "unavailable",
+      errorCode: "language_unavailable",
+    });
+  });
+
+  it("normalizes a native result that reports an unavailable status", async () => {
+    invokeMock.mockImplementation(async (cmd: string) => {
+      if (cmd === "plugin:native-speech|is_available") return { available: true };
+      return { transcript: "", status: "unavailable", errorCode: "on_device_unavailable" };
+    });
+
+    await expect(service.recognize("ನಮಸ್ತೊಂದಿಗಿರಿ")).resolves.toEqual({
+      transcript: "",
+      status: "unavailable",
+      errorCode: "on_device_unavailable",
+    });
+  });
+});
+
+describe("airplane mode neutrality", () => {
+  const service = new NativeIosSpeechService();
+
+  beforeEach(() => {
+    invokeMock.mockReset();
+    Object.defineProperty(window.navigator, "onLine", {
+      value: false,
+      configurable: true,
+    });
+  });
+
+  it("keeps the on-device availability path when offline", async () => {
+    invokeMock.mockResolvedValue({ available: true });
+
+    await expect(service.isAvailable()).resolves.toEqual({ available: true });
+  });
+
+  it("still recognizes a phrase when offline", async () => {
+    invokeMock.mockResolvedValue({
+      transcript: "ನಮಸ್ತೊಂದಿಗಿರಿ",
+      confidence: 0.9,
+      status: "recognized",
+    });
+
+    const result = await service.recognize("ನಮಸ್ತೊಂದಿಗಿರಿ", { language: "kn-IN" });
+    expect(result.status).toBe("recognized");
+    expect(result.transcript).toBe("ನಮಸ್ತೊಂದಿಗಿರಿ");
+  });
+});
+
+describe("permission grant recovery", () => {
+  const service = new NativeIosSpeechService();
+
+  beforeEach(() => {
+    invokeMock.mockReset();
+  });
+
+  it("recovers after permission is granted without recreating the service", async () => {
+    invokeMock.mockResolvedValueOnce({ available: false, reason: "permission_denied" });
+
+    await expect(service.isAvailable()).resolves.toEqual({
+      available: false,
+      reason: "permission_denied",
+    });
+
+    invokeMock.mockResolvedValue({ available: true });
+    await expect(service.isAvailable()).resolves.toEqual({ available: true });
   });
 });

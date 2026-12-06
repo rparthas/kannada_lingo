@@ -12,6 +12,7 @@ import { PhraseSearchScreen } from "../features/phrase-search/PhraseSearchScreen
 import { ProgressScreen } from "../features/progress/ProgressScreen";
 import { tauriApi } from "../services/api/tauri";
 import { configureAudioService } from "../services/audio";
+import { configureSpeechService } from "../services/speech";
 
 function MainRoutes() {
   return (
@@ -41,6 +42,7 @@ export function AppShell() {
       try {
         await tauriApi.initApp();
         await configureAudioService();
+        await configureSpeechService();
       } catch {
         /* Vite-only web preview without Tauri */
       }
