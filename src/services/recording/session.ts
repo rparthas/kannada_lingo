@@ -139,16 +139,10 @@ export class RecordingSession {
   }
 
   /**
-   * Starts a new recording, cleaning up the previous take if any.
-   * Ensures second recording never overwrites first file.
+   * Starts a retry recording without deleting the prior take.
+   * Each take has a unique filename, so both remain available for attempt history.
    */
-  async startNewRecording(
-    startFn: () => Promise<void>,
-    deleteFn: (filePath: string) => Promise<void>
-  ): Promise<void> {
-    if (this.state.status === "completed") {
-      await this.cleanup(deleteFn);
-    }
+  async startNewRecording(startFn: () => Promise<void>): Promise<void> {
     await this.startRecording(startFn);
   }
 

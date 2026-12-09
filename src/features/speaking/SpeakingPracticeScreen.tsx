@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { LearnerRecordingPanel } from "../../components/audio/LearnerRecordingPanel";
 import {
+  acceptTake,
   advanceToNextPhrase,
   completePhrase,
   createSpeakingSession,
@@ -119,13 +120,17 @@ export function SpeakingPracticeScreen() {
     <div className="mx-auto max-w-3xl px-4 pb-28 pt-4">
       <h1 className="text-2xl font-bold text-stone-900">Speaking</h1>
       <p className="mt-1 text-stone-600">
-        Phrase {session.phraseIndex + 1} of {session.totalPhrases} · {active.englishMeaning}
+        Phrase {session.phraseIndex + 1} of {session.totalPhrases}
+        {revealed && ` · ${active.englishMeaning}`}
       </p>
 
       {(session.phase === "intro" || session.phase === "retry" || session.phase === "recording") && (
         <section className="mt-6 rounded-2xl bg-white p-5 ring-1 ring-stone-200">
           {/* Audio-first phase: no script/transliteration until the take is reviewed (#12). */}
-          <LearnerRecordingPanel onRecorded={handleTakeSaved} />
+          <LearnerRecordingPanel
+            onRecorded={handleTakeSaved}
+            recordingKey={`${session.sessionId}.${active.learningItemId}`}
+          />
         </section>
       )}
 
@@ -141,7 +146,7 @@ export function SpeakingPracticeScreen() {
           <button
             type="button"
             className="w-full rounded-xl bg-amber-500 py-3 font-semibold text-white"
-            onClick={() => void handleRate(selfRatingToReviewGrade(4) as SpeakingSelfRating)}
+            onClick={() => setSession((current) => acceptTake(current))}
           >
             I understood it — rate how it felt
           </button>

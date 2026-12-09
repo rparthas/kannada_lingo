@@ -58,6 +58,7 @@ describe("LearnerRecordingPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Record again" }));
     await screen.findByRole("button", { name: "Stop" });
     expect(audio.startRecording).toHaveBeenCalledTimes(2);
+    expect(audio.deleteRecording).not.toHaveBeenCalled();
 
     // The previous take stays replayable, but not while the mic is hot.
     expect(
@@ -80,6 +81,30 @@ describe("LearnerRecordingPanel", () => {
     await waitFor(() =>
       expect(audio.playLearnerRecording).toHaveBeenCalledWith("/docs/take-1.m4a"),
     );
+  });
+
+  it("does not restore a take saved for a different phrase", async () => {
+    const { unmount } = render(<LearnerRecordingPanel recordingKey="phrase-rendu" />);
+
+    await recordOnce();
+    unmount();
+
+    render(<LearnerRecordingPanel recordingKey="phrase-bere-vaate" />);
+    await screen.findByRole("button", { name: "Record" });
+    expect(screen.queryByRole("button", { name: "Play my recording" })).toBeNull();
+  });
+
+  it("deletes the current take exactly once", async () => {
+    render(<LearnerRecordingPanel />);
+
+    await recordOnce();
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+
+    await waitFor(() =>
+      expect(audio.deleteRecording).toHaveBeenCalledWith("/docs/take-1.m4a"),
+    );
+    expect(audio.deleteRecording).toHaveBeenCalledTimes(1);
+    expect(await screen.findByText("Recording deleted.")).toBeTruthy();
   });
 
   it("surfaces an interrupted take as playable once the native layer reports it", async () => {

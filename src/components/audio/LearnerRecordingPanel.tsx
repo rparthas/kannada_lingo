@@ -4,44 +4,50 @@ import { RecordingSession, type RecordingState } from "../../services/recording/
 
 interface Props {
   onRecorded?: (filePath: string) => void;
+  /** Identifies the phrase/session whose take may be restored after navigation. */
+  recordingKey?: string;
   /** For testing: inject a mock audio service */
   testAudioService?: ReturnType<typeof getAudioService>;
 }
 
 const LAST_TAKE_STORAGE_KEY = "kannada_quest.learner_recording.last_path";
 
-function loadPersistedTakePath(): string | null {
+function takeStorageKey(recordingKey?: string): string {
+  return recordingKey ? `${LAST_TAKE_STORAGE_KEY}.${recordingKey}` : LAST_TAKE_STORAGE_KEY;
+}
+
+function loadPersistedTakePath(recordingKey?: string): string | null {
   try {
-    return window.localStorage.getItem(LAST_TAKE_STORAGE_KEY);
+    return window.localStorage.getItem(takeStorageKey(recordingKey));
   } catch {
     // Storage unavailable — navigation preservation is best-effort.
     return null;
   }
 }
 
-function persistTakePath(path: string | null): void {
+function persistTakePath(path: string | null, recordingKey?: string): void {
   try {
     if (path) {
-      window.localStorage.setItem(LAST_TAKE_STORAGE_KEY, path);
+      window.localStorage.setItem(takeStorageKey(recordingKey), path);
     } else {
-      window.localStorage.removeItem(LAST_TAKE_STORAGE_KEY);
+      window.localStorage.removeItem(takeStorageKey(recordingKey));
     }
   } catch {
     // Best-effort persistence; navigation preservation is best-effort.
   }
 }
 
-export function LearnerRecordingPanel({ onRecorded, testAudioService }: Props) {
+export function LearnerRecordingPanel({ onRecorded, recordingKey, testAudioService }: Props) {
   const audioService = testAudioService ?? getAudioService();
   const sessionRef = useRef<RecordingSession | null>(null);
   const [state, setState] = useState<RecordingState>({ status: "idle" });
   const [message, setMessage] = useState<string | null>(null);
-  const [lastPath, setLastPath] = useState<string | null>(() => loadPersistedTakePath());
+  const [lastPath, setLastPath] = useState<string | null>(() => loadPersistedTakePath(recordingKey));
   const cleanupRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    persistTakePath(lastPath);
-  }, [lastPath]);
+    persistTakePath(lastPath, recordingKey);
+  }, [lastPath, recordingKey]);
 
   useEffect(() => {
     const session = new RecordingSession({
@@ -107,11 +113,7 @@ export function LearnerRecordingPanel({ onRecorded, testAudioService }: Props) {
         return;
       }
 
-      // Clean up previous take if starting new
-      await session.startNewRecording(
-        () => audioService.startRecording(),
-        (filePath) => audioService.deleteRecording(filePath)
-      );
+      await session.startNewRecording(() => audioService.startRecording());
     } catch (e) {
       setMessage(e instanceof Error ? e.message : "Could not start recording.");
     }
@@ -150,9 +152,10 @@ export function LearnerRecordingPanel({ onRecorded, testAudioService }: Props) {
     const path = state.status === "completed" ? state.filePath : lastPath;
     if (!path) return;
     try {
-      await audioService.deleteRecording(path);
-      if (sessionRef.current) {
+      if (state.status === "completed" && sessionRef.current) {
         await sessionRef.current.cleanup(audioService.deleteRecording);
+      } else {
+        await audioService.deleteRecording(path);
       }
       setLastPath(null);
       setMessage("Recording deleted.");

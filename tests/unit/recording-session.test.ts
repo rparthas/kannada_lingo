@@ -57,13 +57,13 @@ describe("RecordingSession", () => {
     expect(session.getState().status).toBe("idle");
   });
 
-  it("cleans up previous take on startNewRecording", async () => {
+  it("keeps the previous take when starting a retry recording", async () => {
     await session.startRecording(mockStartRecording);
     await session.stopRecording(mockStopRecording);
     expect(session.getState().status).toBe("completed");
 
     await session.startNewRecording(mockStartRecording, mockDeleteRecording);
-    expect(mockDeleteRecording).toHaveBeenCalledWith("/docs/take.m4a");
+    expect(mockDeleteRecording).not.toHaveBeenCalled();
     expect(session.getState().status).toBe("recording");
   });
 

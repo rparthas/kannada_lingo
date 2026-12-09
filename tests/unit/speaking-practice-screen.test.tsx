@@ -74,10 +74,25 @@ async function recordTakeAndRate() {
   fireEvent.click(screen.getByRole("button", { name: "Stop" }));
   await findButton("I understood it — rate how it felt");
   fireEvent.click(screen.getByRole("button", { name: "I understood it — rate how it felt" }));
+  fireEvent.click(await findButton("Good"));
   await waitFor(() => expect(tauriApiMock.recordSpeakingAttempt).toHaveBeenCalled());
 }
 
 describe("SpeakingPracticeScreen take association", () => {
+  it("keeps all phrase text hidden until a recording has been saved", async () => {
+    render(
+      <MemoryRouter>
+        <SpeakingPracticeScreen />
+      </MemoryRouter>,
+    );
+
+    await findButton("Record");
+
+    expect(screen.queryByText(/ಧನ್ಯವಾದ/)).toBeNull();
+    expect(screen.queryByText(/dhanyavāda/)).toBeNull();
+    expect(screen.queryByText(/Thank you/)).toBeNull();
+  });
+
   it("records the speaking attempt with the recorded take id and phrase", async () => {
     render(
       <MemoryRouter>
@@ -94,5 +109,13 @@ describe("SpeakingPracticeScreen take association", () => {
     expect(input.takeId).toBe("/docs/take-1.m4a");
     expect(input.revealedText).toBe("ಧನ್ಯವಾದ");
     expect(input.selfRating).toBe(4);
+    expect(tauriApiMock.recordExerciseAttempt).toHaveBeenCalledWith(
+      expect.objectContaining({
+        easeFactor: expect.any(Number),
+        intervalDays: 1,
+        repetitions: 1,
+        masteryStatus: "reviewing",
+      }),
+    );
   });
 });
