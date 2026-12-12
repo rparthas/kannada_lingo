@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { BottomNav } from "../components/navigation/BottomNav";
 import { SettingsScreen } from "../features/backup/SettingsScreen";
 import { LearnScreen } from "../features/curriculum/LearnScreen";
+import { ListeningPracticeScreen } from "../features/listening/ListeningPracticeScreen";
 import { HomeScreen } from "../features/home/HomeScreen";
 import { LessonPlayerScreen } from "../features/lessons/LessonPlayerScreen";
 import { OnboardingScreen } from "../features/onboarding/OnboardingScreen";
@@ -13,6 +14,7 @@ import { ProgressScreen } from "../features/progress/ProgressScreen";
 import { tauriApi } from "../services/api/tauri";
 import { configureAudioService } from "../services/audio";
 import { configureSpeechService } from "../services/speech";
+import greetExchange from "../../content/curriculum/dialogues/greet-exchange.json";
 
 function MainRoutes() {
   return (
@@ -21,6 +23,10 @@ function MainRoutes() {
       <Route path="/" element={<HomeScreen />} />
       <Route path="/learn" element={<LearnScreen />} />
       <Route path="/practice" element={<PracticeScreen />} />
+      <Route
+        path="/listening"
+        element={<ListeningPracticeScreen dialogue={greetExchange} />}
+      />
       <Route path="/progress" element={<ProgressScreen />} />
       <Route path="/lesson/:lessonId" element={<LessonPlayerScreen />} />
       <Route path="/phrase/:itemId" element={<PhraseDetailScreen />} />

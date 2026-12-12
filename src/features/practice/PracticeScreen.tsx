@@ -150,6 +150,12 @@ export function PracticeScreen() {
       <p className="mt-1 text-stone-600">
         Daily review session — {queue.length} item{queue.length === 1 ? "" : "s"} due.
       </p>
+      <Link
+        to="/listening"
+        className="inline-block rounded-xl bg-white px-4 py-3 text-sm font-semibold text-amber-900 ring-1 ring-stone-200"
+      >
+        Try listening practice
+      </Link>
 
       {active ? (
         <section className="mt-6 space-y-4 rounded-2xl bg-white p-5 ring-1 ring-stone-200">
