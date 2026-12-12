@@ -1,60 +1,20 @@
-# Prioritized Open Issues
+# Kannada speaking priorities
 
-Repository: rparthas/kannada_lingo
-Priority order: earlier delivery milestone first; issue number ascending within each milestone.
+This is a working order for one learner: practice speaking and understanding Kannada regularly. GitHub issues are the source of truth for scope and status. Within a group, select the smallest useful next step; the order can change with actual practice.
 
+## 1. Make daily speaking dependable
 
+Verify the reported wrong-phrase recording on the physical iPhone first, then complete the speaking session and recovery checks. The latest device launch alone does not verify these flows.
 
+- [#156](https://github.com/rparthas/kannada_lingo/issues/156) — Recordings are not correctly saved against the phrase
 - [#11](https://github.com/rparthas/kannada_lingo/issues/11) — Speaking practice mode - Complete 5-phrase session on physical iPhone
-- [#12](https://github.com/rparthas/kannada_lingo/issues/12) — Speaking practice mode - Hide script/transliteration until after recording
-- [#13](https://github.com/rparthas/kannada_lingo/issues/13) — Speaking practice mode - Record-stop-replay-retry preserves first attempt
-- [#14](https://github.com/rparthas/kannada_lingo/issues/14) — Speaking practice mode - Persist takes with learning_item_id, self_rating, revealed_text
-- [#15](https://github.com/rparthas/kannada_lingo/issues/15) — Speaking practice mode - SM-2 scheduling update on speaking attempts
 - [#16](https://github.com/rparthas/kannada_lingo/issues/16) — Speaking practice mode - Session state preserved on screen return
 - [#17](https://github.com/rparthas/kannada_lingo/issues/17) — Speaking practice mode - Airplane mode support without AI/network
-- [#18](https://github.com/rparthas/kannada_lingo/issues/18) — Speaking practice mode - Unit tests for phase transitions and grade mapping
-- [#19](https://github.com/rparthas/kannada_lingo/issues/19) — Speaking practice mode - Mic denial/re-grant does not lose current phrase
-- [#20](https://github.com/rparthas/kannada_lingo/issues/20) — Speech recognition adapter - Pluggable adapter for unit testing
-- [#21](https://github.com/rparthas/kannada_lingo/issues/21) — Speech recognition adapter - On-device kn-IN recognition on physical iPhone
-- [#22](https://github.com/rparthas/kannada_lingo/issues/22) — Speech recognition adapter - Airplane mode detection in recognition
-- [#23](https://github.com/rparthas/kannada_lingo/issues/23) — Speech recognition adapter - Fallback UI for unavailable kn-IN model
-- [#24](https://github.com/rparthas/kannada_lingo/issues/24) — Speech recognition adapter - Permission denial recovery without app restart
-- [#25](https://github.com/rparthas/kannada_lingo/issues/25) — Speech recognition adapter - No audio engine leaks on stop cycles
-- [#26](https://github.com/rparthas/kannada_lingo/issues/26) — Speech recognition adapter - Code review for requiresOnDeviceRecognition=true
-- [#27](https://github.com/rparthas/kannada_lingo/issues/27) — Speech recognition adapter - Info.plist speech permission configuration
-- [#28](https://github.com/rparthas/kannada_lingo/issues/28) — Speech recognition adapter - Typed fallback in all failure modes
-- [#30](https://github.com/rparthas/kannada_lingo/issues/30) — Spoken answer evaluation - All accepted answers evaluate as match
-- [#31](https://github.com/rparthas/kannada_lingo/issues/31) — Spoken answer evaluation - Missing word evaluates as near with wordDiff.missing
-- [#32](https://github.com/rparthas/kannada_lingo/issues/32) — Spoken answer evaluation - Word-order variation does not produce mismatch
-- [#33](https://github.com/rparthas/kannada_lingo/issues/33) — Spoken answer evaluation - Empty/low-confidence transcripts are unusable
-- [#34](https://github.com/rparthas/kannada_lingo/issues/34) — Spoken answer evaluation - Typed fallback same evaluation path
-- [#35](https://github.com/rparthas/kannada_lingo/issues/35) — Spoken answer evaluation - Persist attempt data with Rust read-back test
-- [#36](https://github.com/rparthas/kannada_lingo/issues/36) — Spoken answer evaluation - No pronunciation accuracy claims in feedback
-- [#37](https://github.com/rparthas/kannada_lingo/issues/37) — Spoken answer evaluation - Offline only, no transcript transmission
-- [#38](https://github.com/rparthas/kannada_lingo/issues/38) — Conversation engine - Scene validation passes content:validate with audio
-- [#39](https://github.com/rparthas/kannada_lingo/issues/39) — Conversation engine - Offline completion without AI
-- [#40](https://github.com/rparthas/kannada_lingo/issues/40) — Conversation engine - Three accepted responses per decision point with Kannada phrase
-- [#41](https://github.com/rparthas/kannada_lingo/issues/41) — Conversation engine - Partner turns have all required content (Kannada, transliteration, audio)
-- [#42](https://github.com/rparthas/kannada_lingo/issues/42) — Conversation engine - Transcript hidden until asked
-- [#43](https://github.com/rparthas/kannada_lingo/issues/43) — Conversation engine - Wrong answers trigger hints, no dead-end
-- [#44](https://github.com/rparthas/kannada_lingo/issues/44) — Conversation engine - Completion summary with unaided-turn count
-- [#45](https://github.com/rparthas/kannada_lingo/issues/45) — Conversation engine - content_version bump and backup/restore pass
-- [#46](https://github.com/rparthas/kannada_lingo/issues/46) — Conversation engine - Reducer tests for all state transitions
-- [#47](https://github.com/rparthas/kannada_lingo/issues/47) — Conversation engine - Deterministic same state + response yields same next step
-- [#48](https://github.com/rparthas/kannada_lingo/issues/48) — Conversation engine - Spoken and typed responses drive engine
-- [#49](https://github.com/rparthas/kannada_lingo/issues/49) — Conversation engine - Session persistence after app restart
-- [#50](https://github.com/rparthas/kannada_lingo/issues/50) — Conversation engine - Validation rejects unknown references
-- [#51](https://github.com/rparthas/kannada_lingo/issues/51) — Conversation engine - Five scenarios load offline
-- [#52](https://github.com/rparthas/kannada_lingo/issues/52) — Conversation engine - Content updates preserve learner sessions
-- [#53](https://github.com/rparthas/kannada_lingo/issues/53) — Conversation engine - No AI or network dependency
-- [#63](https://github.com/rparthas/kannada_lingo/issues/63) — Conversation scenarios - Scenario files pass validation
-- [#64](https://github.com/rparthas/kannada_lingo/issues/64) — Conversation scenarios - Offline completion with bundled audio
-- [#65](https://github.com/rparthas/kannada_lingo/issues/65) — Conversation scenarios - Multiple accepted responses per decision point
-- [#66](https://github.com/rparthas/kannada_lingo/issues/66) — Conversation scenarios - Approved content for all partner turns
-- [#67](https://github.com/rparthas/kannada_lingo/issues/67) — Conversation scenarios - Transcript hidden until requested
-- [#68](https://github.com/rparthas/kannada_lingo/issues/68) — Conversation scenarios - Hints on wrong answers, no dead-end
-- [#69](https://github.com/rparthas/kannada_lingo/issues/69) — Conversation scenarios - Completion summary with unaided-turn count
-- [#70](https://github.com/rparthas/kannada_lingo/issues/70) — Conversation scenarios - content_version bump with backup pass
+
+## 2. Build listening comprehension and natural input
+
+Use short dialogues and good audio to train understanding. Approved human recordings depend on obtaining and reviewing the recordings; existing audio remains useful in the meantime.
+
 - [#71](https://github.com/rparthas/kannada_lingo/issues/71) — Listening comprehension - 20 dialogue exercises with audio
 - [#72](https://github.com/rparthas/kannada_lingo/issues/72) — Listening comprehension - Transcript hidden before answer submission
 - [#73](https://github.com/rparthas/kannada_lingo/issues/73) — Listening comprehension - Normal and slow playback work offline
@@ -63,6 +23,34 @@ Priority order: earlier delivery milestone first; issue number ascending within 
 - [#76](https://github.com/rparthas/kannada_lingo/issues/76) — Listening comprehension - Listening results available to revision layer
 - [#77](https://github.com/rparthas/kannada_lingo/issues/77) — Listening comprehension - Dialogues load on fresh install from bundle
 - [#78](https://github.com/rparthas/kannada_lingo/issues/78) — Listening comprehension - Accessibility labels for one-handed use
+- [#137](https://github.com/rparthas/kannada_lingo/issues/137) — Human phrase audio - At least 30 approved human recordings pass validation
+- [#139](https://github.com/rparthas/kannada_lingo/issues/139) — Human phrase audio - Phrase detail prefers human asset when approved
+- [#141](https://github.com/rparthas/kannada_lingo/issues/141) — Human phrase audio - Fallback to TTS when human file missing
+
+## 3. Practice conversations in context
+
+Start with a small useful offline scenario and expand toward the five scenarios. These issues describe the engine and its content together; implement incrementally.
+
+- [#63](https://github.com/rparthas/kannada_lingo/issues/63) — Conversation scenarios - Scenario files pass validation
+- [#64](https://github.com/rparthas/kannada_lingo/issues/64) — Conversation scenarios - Offline completion with bundled audio
+- [#65](https://github.com/rparthas/kannada_lingo/issues/65) — Conversation scenarios - Multiple accepted responses per decision point
+- [#66](https://github.com/rparthas/kannada_lingo/issues/66) — Conversation scenarios - Approved content for all partner turns
+- [#67](https://github.com/rparthas/kannada_lingo/issues/67) — Conversation scenarios - Transcript hidden until requested
+- [#68](https://github.com/rparthas/kannada_lingo/issues/68) — Conversation scenarios - Hints on wrong answers, no dead-end
+- [#69](https://github.com/rparthas/kannada_lingo/issues/69) — Conversation scenarios - Completion summary with unaided-turn count
+- [#70](https://github.com/rparthas/kannada_lingo/issues/70) — Conversation scenarios - content_version bump with backup pass
+- [#46](https://github.com/rparthas/kannada_lingo/issues/46) — Conversation engine - Reducer tests for all state transitions
+- [#47](https://github.com/rparthas/kannada_lingo/issues/47) — Conversation engine - Deterministic same state + response yields same next step
+- [#48](https://github.com/rparthas/kannada_lingo/issues/48) — Conversation engine - Spoken and typed responses drive engine
+- [#49](https://github.com/rparthas/kannada_lingo/issues/49) — Conversation engine - Session persistence after app restart
+- [#50](https://github.com/rparthas/kannada_lingo/issues/50) — Conversation engine - Validation rejects unknown references
+- [#51](https://github.com/rparthas/kannada_lingo/issues/51) — Conversation engine - Five scenarios load offline
+- [#52](https://github.com/rparthas/kannada_lingo/issues/52) — Conversation engine - Content updates preserve learner sessions
+
+## 4. Bring weak spoken phrases back for review
+
+Prioritize speaking recall while preserving existing review history and working offline.
+
 - [#113](https://github.com/rparthas/kannada_lingo/issues/113) — Speaking-aware revision - Migration backfills recognition rows without changing review state
 - [#115](https://github.com/rparthas/kannada_lingo/issues/115) — Speaking-aware revision - Practice shows same due items after migration
 - [#117](https://github.com/rparthas/kannada_lingo/issues/117) — Speaking-aware revision - Separate dimension rows for speaking/listening/recognition
@@ -71,6 +59,45 @@ Priority order: earlier delivery milestone first; issue number ascending within 
 - [#123](https://github.com/rparthas/kannada_lingo/issues/123) — Speaking-aware revision - Speaking-selected items prioritized over recognition
 - [#125](https://github.com/rparthas/kannada_lingo/issues/125) — Speaking-aware revision - SM-2 tests remain green, new dimension tests pass
 - [#127](https://github.com/rparthas/kannada_lingo/issues/127) — Speaking-aware revision - No network dependency
+
+## 5. Investigate automatic feedback
+
+First verify whether on-device Kannada recognition is actually available and useful on the iPhone. Continue with the adapter and answer evaluation only if it helps practice; typing and self-assessment remain useful fallbacks.
+
+- [#21](https://github.com/rparthas/kannada_lingo/issues/21) — Speech recognition adapter - On-device kn-IN recognition on physical iPhone
+- [#23](https://github.com/rparthas/kannada_lingo/issues/23) — Speech recognition adapter - Fallback UI for unavailable kn-IN model
+- [#24](https://github.com/rparthas/kannada_lingo/issues/24) — Speech recognition adapter - Permission denial recovery without app restart
+- [#22](https://github.com/rparthas/kannada_lingo/issues/22) — Speech recognition adapter - Airplane mode detection in recognition
+- [#25](https://github.com/rparthas/kannada_lingo/issues/25) — Speech recognition adapter - No audio engine leaks on stop cycles
+- [#26](https://github.com/rparthas/kannada_lingo/issues/26) — Speech recognition adapter - Code review for requiresOnDeviceRecognition=true
+- [#27](https://github.com/rparthas/kannada_lingo/issues/27) — Speech recognition adapter - Info.plist speech permission configuration
+- [#28](https://github.com/rparthas/kannada_lingo/issues/28) — Speech recognition adapter - Typed fallback in all failure modes
+- [#20](https://github.com/rparthas/kannada_lingo/issues/20) — Speech recognition adapter - Pluggable adapter for unit testing
+- [#30](https://github.com/rparthas/kannada_lingo/issues/30) — Spoken answer evaluation - All accepted answers evaluate as match
+- [#31](https://github.com/rparthas/kannada_lingo/issues/31) — Spoken answer evaluation - Missing word evaluates as near with wordDiff.missing
+- [#32](https://github.com/rparthas/kannada_lingo/issues/32) — Spoken answer evaluation - Word-order variation does not produce mismatch
+- [#33](https://github.com/rparthas/kannada_lingo/issues/33) — Spoken answer evaluation - Empty/low-confidence transcripts are unusable
+- [#34](https://github.com/rparthas/kannada_lingo/issues/34) — Spoken answer evaluation - Typed fallback same evaluation path
+- [#35](https://github.com/rparthas/kannada_lingo/issues/35) — Spoken answer evaluation - Persist attempt data with Rust read-back test
+- [#36](https://github.com/rparthas/kannada_lingo/issues/36) — Spoken answer evaluation - No pronunciation accuracy claims in feedback
+- [#37](https://github.com/rparthas/kannada_lingo/issues/37) — Spoken answer evaluation - Offline only, no transcript transmission
+
+## 6. Personalize practice
+
+A saved phrase list can focus practice on phrases encountered in real life.
+
+- [#87](https://github.com/rparthas/kannada_lingo/issues/87) — Personal phrasebook - Save/unsave persists across restart
+- [#89](https://github.com/rparthas/kannada_lingo/issues/89) — Personal phrasebook - Offline list with multilingual filtering
+- [#91](https://github.com/rparthas/kannada_lingo/issues/91) — Personal phrasebook - Practice these restricts to saved items only
+- [#93](https://github.com/rparthas/kannada_lingo/issues/93) — Personal phrasebook - Backup preserves saves, handles orphans gracefully
+- [#95](https://github.com/rparthas/kannada_lingo/issues/95) — Personal phrasebook - Saving does not affect SM-2 state or XP
+- [#97](https://github.com/rparthas/kannada_lingo/issues/97) — Personal phrasebook - Entry point no fifth bottom tab
+- [#99](https://github.com/rparthas/kannada_lingo/issues/99) — Personal phrasebook - Note text length-limited and plain text
+
+## 7. Optional enhancements
+
+Revisit an AI coach, grammar explanations and a detailed dashboard after the core speaking and conversation loop proves useful.
+
 - [#54](https://github.com/rparthas/kannada_lingo/issues/54) — AI conversation coach - AI off by default with deterministic offline behavior
 - [#55](https://github.com/rparthas/kannada_lingo/issues/55) — AI conversation coach - No secrets in client bundle
 - [#56](https://github.com/rparthas/kannada_lingo/issues/56) — AI conversation coach - 10-turn context maintenance in mocked provider
@@ -79,7 +106,10 @@ Priority order: earlier delivery milestone first; issue number ascending within 
 - [#59](https://github.com/rparthas/kannada_lingo/issues/59) — AI conversation coach - Only recognized text sent, no audio paths
 - [#60](https://github.com/rparthas/kannada_lingo/issues/60) — AI conversation coach - Network failure fallback with visible banner
 - [#61](https://github.com/rparthas/kannada_lingo/issues/61) — AI conversation coach - Validation rejects malformed responses
-- [#62](https://github.com/rparthas/kannada_lingo/issues/62) — AI conversation coach - Mode changes hint visibility
+- [#129](https://github.com/rparthas/kannada_lingo/issues/129) — AI grammar insights - Production build hides button when AI off
+- [#131](https://github.com/rparthas/kannada_lingo/issues/131) — AI grammar insights - AI explanation loads for 3 patterns with metadata
+- [#133](https://github.com/rparthas/kannada_lingo/issues/133) — AI grammar insights - Network failure doesn't block phrase detail
+- [#135](https://github.com/rparthas/kannada_lingo/issues/135) — AI grammar insights - Security review for no secrets in bundle
 - [#79](https://github.com/rparthas/kannada_lingo/issues/79) — Proficiency dashboard - Formula documentation with unit tests
 - [#80](https://github.com/rparthas/kannada_lingo/issues/80) — Proficiency dashboard - Rates hide below minimum threshold
 - [#81](https://github.com/rparthas/kannada_lingo/issues/81) — Proficiency dashboard - Include unusable attempts in count but not rates
@@ -88,17 +118,3 @@ Priority order: earlier delivery milestone first; issue number ascending within 
 - [#84](https://github.com/rparthas/kannada_lingo/issues/84) — Proficiency dashboard - Existing Progress metrics preserved
 - [#85](https://github.com/rparthas/kannada_lingo/issues/85) — Proficiency dashboard - Query performance acceptable on 190-phrase dataset
 - [#86](https://github.com/rparthas/kannada_lingo/issues/86) — Proficiency dashboard - No new bottom-nav item, discoverable from Progress
-- [#87](https://github.com/rparthas/kannada_lingo/issues/87) — Personal phrasebook - Save/unsave persists across restart
-- [#89](https://github.com/rparthas/kannada_lingo/issues/89) — Personal phrasebook - Offline list with multilingual filtering
-- [#91](https://github.com/rparthas/kannada_lingo/issues/91) — Personal phrasebook - Practice these restricts to saved items only
-- [#93](https://github.com/rparthas/kannada_lingo/issues/93) — Personal phrasebook - Backup preserves saves, handles orphans gracefully
-- [#95](https://github.com/rparthas/kannada_lingo/issues/95) — Personal phrasebook - Saving does not affect SM-2 state or XP
-- [#97](https://github.com/rparthas/kannada_lingo/issues/97) — Personal phrasebook - Entry point no fifth bottom tab
-- [#99](https://github.com/rparthas/kannada_lingo/issues/99) — Personal phrasebook - Note text length-limited and plain text
-- [#137](https://github.com/rparthas/kannada_lingo/issues/137) — Human phrase audio - At least 30 approved human recordings pass validation
-- [#139](https://github.com/rparthas/kannada_lingo/issues/139) — Human phrase audio - Phrase detail prefers human asset when approved
-- [#141](https://github.com/rparthas/kannada_lingo/issues/141) — Human phrase audio - Fallback to TTS when human file missing
-- [#129](https://github.com/rparthas/kannada_lingo/issues/129) — AI grammar insights - Production build hides button when AI off
-- [#131](https://github.com/rparthas/kannada_lingo/issues/131) — AI grammar insights - AI explanation loads for 3 patterns with metadata
-- [#133](https://github.com/rparthas/kannada_lingo/issues/133) — AI grammar insights - Network failure doesn't block phrase detail
-- [#135](https://github.com/rparthas/kannada_lingo/issues/135) — AI grammar insights - Security review for no secrets in bundle

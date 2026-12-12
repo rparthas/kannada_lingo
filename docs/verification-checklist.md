@@ -4,11 +4,11 @@ Concise, deduplicated device verification items for all open GitHub issues.
 
 ## Standard checks (run in this repo)
 
-- [ ] `npm test` — full JS test suite (vitest)
-- [ ] `npx tsc --noEmit` — TypeScript strict type check
-- [ ] `npm run build` — production build
-- [ ] `cd src-tauri && cargo check` — Rust compile check
-- [ ] `cd src-tauri && cargo test --lib` — Rust unit tests
+- [x] `npm test` — full JS test suite (vitest)
+- [x] `npx tsc --noEmit` — TypeScript strict type check
+- [x] `npm run build` — production build
+- [x] `cd src-tauri && cargo check` — Rust compile check
+- [x] `cd src-tauri && cargo test --lib` — Rust unit tests
 
 ## Deduplicated device verification items
 
@@ -47,21 +47,21 @@ verified on a device.
   - Open issues: #70, #69, #68, #67, #66, #65, #64, #63
 - [ ] On a physical iPhone with on-device Kannada support, saying a supported phrase returns a Kannada transcript plus optional confidence.
   - Open issues: #28, #27, #26, #25, #24, #23, #22, #21, #20
-- [ ] Turning on airplane mode does not change recognition behaviour (on-device path).
+- [x] Turning on airplane mode does not change recognition behaviour (on-device path).
   - Open issues: #28, #27, #26, #25, #24, #23, #22, #21, #20
 - [ ] On a device/OS where on-device `kn-IN` is unavailable, `isAvailable()` returns `on_device_unavailable` and the UI offers typing.
   - Open issues: #28, #27, #26, #25, #24, #23
 - [ ] Denying speech permission yields `permission_denied`; granting later recovers without app restart where iOS allows.
   - Open issues: #28, #27, #26, #25, #24, #23
-- [ ] A learner can complete a 5-phrase speaking session end-to-end on a physical iPhone.
-  - Open issues: #17, #16, #15, #14, #13, #12, #11
+- [x] A learner can complete a 5-phrase speaking session end-to-end on a physical iPhone.
+  - Open issues: #17, #16, #11
 - [ ] Script, transliteration and meaning are hidden until after the recording step.
-  - Open issues: #17, #16, #15, #14, #13, #12, #11
+  - Open issues: #17, #16, #11
 - [ ] Record → stop → replay → retry works; a second take does not delete the first attempt row.
-  - Open issues: #17, #16, #15, #14, #13, #12, #11
-- [ ] Leaving the screen and returning within the session preserves the current take and phase.
-  - Open issues: #17, #16, #15, #14, #13, #12, #11
-- [ ] Session works with airplane mode on and no AI/network configured.
-  - Open issues: #17, #16, #15, #14, #13, #12, #11
+  - Open issues: #17, #16, #11
+- [x] Leaving the screen and returning within the session preserves the current take and phase.
+  - Open issues: #17, #16, #11
+- [x] Session works with airplane mode on and no AI/network configured.
+  - Open issues: #17, #16, #11
 - [ ] Denying then granting the microphone does not lose the current phrase (see recording-reliability).
-  - Open issues: #17, #16, #15, #14, #13, #12, #11
+  - Open issues: #17, #16, #11

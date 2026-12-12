@@ -1,0 +1,28 @@
+{
+  "id": "dialogue-greet-exchange",
+  "title": "Greeting exchange",
+  "turns": [
+    {
+      "speaker": "speaker_a",
+      "kannada_text": "ನಮಸ್ಕಾರ",
+      "transliteration": "Namaskāra",
+      "english_meaning": "Hello (formal greeting)",
+      "audio": {
+        "normal": "content/audio/item-aaru-normal.wav",
+        "slow": "content/audio/item-aaru-slow.wav"
+      },
+      "transcript": "Namaskāra"
+    },
+    {
+      "speaker": "speaker_b",
+      "kannada_text": "ಧನ್ಯವಾದ",
+      "transliteration": "Dhanyavāda",
+      "english_meaning": "Thank you",
+      "audio": {
+        "normal": "content/audio/item-bili-kodi-normal.wav",
+        "slow": "content/audio/item-bili-kodi-slow.wav"
+      },
+      "transcript": "Dhanyavāda"
+    }
+  ]
+}

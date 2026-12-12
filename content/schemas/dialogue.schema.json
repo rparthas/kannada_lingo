@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dialogue",
+  "type": "object",
+  "required": ["id", "title", "turns"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "turns": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "speaker",
+          "kannada_text",
+          "transliteration",
+          "english_meaning",
+          "audio",
+          "transcript"
+        ],
+        "properties": {
+          "speaker": { "enum": ["speaker_a", "speaker_b"] },
+          "kannada_text": { "type": "string", "minLength": 1 },
+          "transliteration": { "type": "string", "minLength": 1 },
+          "english_meaning": { "type": "string", "minLength": 1 },
+          "audio": {
+            "type": "object",
+            "required": ["normal", "slow"],
+            "properties": {
+              "normal": { "type": "string", "pattern": "^content/audio/.+\\.wav$" },
+              "slow": { "type": "string", "pattern": "^content/audio/.+\\.wav$" }
+            },
+            "additionalProperties": false
+          },
+          "transcript": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

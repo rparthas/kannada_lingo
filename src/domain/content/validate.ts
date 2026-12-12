@@ -169,3 +169,111 @@ export function validateCurriculumBundle(
 
   return issues;
 }
+
+export interface DialogueAudio {
+  normal: string;
+  slow: string;
+}
+
+export interface DialogueTurn {
+  speaker: string;
+  kannada_text: string;
+  transliteration: string;
+  english_meaning: string;
+  audio: DialogueAudio;
+  transcript: string;
+}
+
+export interface Dialogue {
+  id: string;
+  title: string;
+  turns: DialogueTurn[];
+}
+
+const DIALOGUE_SPEAKERS = new Set(["speaker_a", "speaker_b"]);
+
+const TEXT_FIELD_CODES: Record<string, string> = {
+  kannada_text: "missing_kannada",
+  transliteration: "missing_transliteration",
+  english_meaning: "missing_english",
+  transcript: "missing_transcript",
+};
+
+function missingTextField(
+  turn: DialogueTurn,
+  field: "kannada_text" | "transliteration" | "english_meaning" | "transcript",
+): string | null {
+  if (typeof turn[field] !== "string" || !turn[field].trim()) {
+    return field;
+  }
+  return null;
+}
+
+/**
+ * Validates bundled dialogue files (content/curriculum/dialogues/*.json).
+ * Mirrors content/schemas/dialogue.schema.json.
+ */
+export function validateDialogues(dialogues: Dialogue[]): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+
+  for (const dialogue of dialogues) {
+    if (!Array.isArray(dialogue.turns) || dialogue.turns.length < 2) {
+      issues.push({
+        code: "invalid_turns",
+        message: `Dialogue ${dialogue.id} must have at least 2 turns`,
+        path: dialogue.id,
+      });
+      continue;
+    }
+    for (const turn of dialogue.turns) {
+      if (!DIALOGUE_SPEAKERS.has(turn.speaker)) {
+        issues.push({
+          code: "invalid_speaker",
+          message: `Turn in dialogue ${dialogue.id} has unknown speaker ${String(turn.speaker)}`,
+          path: dialogue.id,
+        });
+      }
+      for (const field of ["kannada_text", "transliteration", "english_meaning", "transcript"] as const) {
+        if (missingTextField(turn, field)) {
+          const code = TEXT_FIELD_CODES[field];
+          issues.push({
+            code,
+            message: `Turn in dialogue ${dialogue.id} is missing ${field}`,
+            path: dialogue.id,
+          });
+        }
+      }
+      if (!turn.audio || typeof turn.audio !== "object") {
+        issues.push({
+          code: "missing_audio",
+          message: `Turn in dialogue ${dialogue.id} has no audio`,
+          path: dialogue.id,
+        });
+      } else {
+        for (const speed of ["normal", "slow"] as const) {
+          if (typeof turn.audio[speed] !== "string" || !turn.audio[speed].trim()) {
+            issues.push({
+              code: "missing_audio_path",
+              message: `Turn in dialogue ${dialogue.id} is missing audio.${speed}`,
+              path: dialogue.id,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  const seen = new Set<string>();
+  for (const dialogue of dialogues) {
+    if (seen.has(dialogue.id)) {
+      issues.push({
+        code: "duplicate_id",
+        message: `Duplicate dialogue id: ${dialogue.id}`,
+        path: dialogue.id,
+      });
+    }
+    seen.add(dialogue.id);
+  }
+
+  return issues;
+}
