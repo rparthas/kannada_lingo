@@ -123,7 +123,7 @@ Public App Store work is deferred; see [RELEASE.md](../RELEASE.md).
 4. Curriculum accuracy and audio quality.
 5. Optional AI and supporting polish.
 
-Changes to mission or platform should align with `docs/constitution/mission.md` and `docs/vision.md`.
+Changes to mission or platform should align with `docs/constitution/mission.md`.
 
 Feature-level scope, status, and acceptance criteria live in [GitHub Issues](https://github.com/rparthas/kannada_lingo/issues); see [FEATURE_WORKFLOW.md](../FEATURE_WORKFLOW.md).
 

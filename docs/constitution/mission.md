@@ -4,9 +4,11 @@
 
 Build a focused, mobile-first Kannada learning application that teaches **practical spoken Bengaluru Kannada** for everyday life—not textbook grammar in isolation.
 
-Kannada Quest should help a learner hear, read, and use real phrases in context, retain them through spaced repetition, and grow confidence speaking and understanding Kannada in Bengaluru.
+The goal is to help learners hear, read, and use real phrases in context (greetings, travel, food, work, family, and daily errands), build durable recall through spaced repetition, and grow confidence speaking and understanding Kannada in Bengaluru.
 
-See also: [`docs/vision.md`](../vision.md).
+## Product Vision
+
+Kannada Quest should be more than a phrasebook or a streak counter. It should turn fragmentary vocabulary into usable spoken Kannada—accurate enough to trust, light enough to open for five minutes, and respectful of the learner's time and privacy.
 
 ## Mission
 

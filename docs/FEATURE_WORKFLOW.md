@@ -23,7 +23,7 @@ git show <commit>^:docs/features/speaking-practice-mode.md
 | What already shipped? | [baseline.md](baseline.md) |
 | How do I install a weekly build? | [RELEASE.md](RELEASE.md) |
 | How do I verify device audio? | [DEVICE_AUDIO_VERIFICATION.md](DEVICE_AUDIO_VERIFICATION.md) |
-| Why does the product exist? | [vision.md](vision.md) and [constitution](constitution/mission.md) |
+| Why does the product exist? | [mission](constitution/mission.md) |
 
 ## Milestones
 

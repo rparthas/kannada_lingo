@@ -2,7 +2,7 @@
 
 Mobile-first Kannada learning app (Tauri 2 + React + SQLite). Teaches practical spoken **Bengaluru Kannada** with script, transliteration, and English explanations.
 
-Product vision: [`docs/vision.md`](docs/vision.md)
+Product vision: [`docs/constitution/mission.md`](docs/constitution/mission.md)
 
 ## Status
 
@@ -43,13 +43,10 @@ ideviceinstaller install "src-tauri/gen/apple/build/arm64/Kannada Quest.ipa"
 
 | Document | Description |
 |----------|-------------|
+| [`docs/README.md`](docs/README.md) | Documentation index |
 | [`docs/DEVELOPER_SETUP.md`](docs/DEVELOPER_SETUP.md) | Run commands (desktop + iOS) |
-| [`docs/vision.md`](docs/vision.md) | Vision and principles |
 | [`docs/constitution/mission.md`](docs/constitution/mission.md) | Mission and boundaries |
 | [`docs/constitution/techstack.md`](docs/constitution/techstack.md) | Stack and architecture |
 | [`docs/constitution/roadmap.md`](docs/constitution/roadmap.md) | Phases and priorities |
 | [`docs/FEATURE_WORKFLOW.md`](docs/FEATURE_WORKFLOW.md) | Feature workflow — GitHub Issues are the source of truth |
 | [`docs/baseline.md`](docs/baseline.md) | Shipped feature inventory |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Short layer summary |
-
-[`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) points at the roadmap.

@@ -74,8 +74,6 @@ Audio checks have a detailed runbook: [`DEVICE_AUDIO_VERIFICATION.md`](DEVICE_AU
 
 | Doc | Purpose |
 |-----|---------|
-| [`vision.md`](vision.md) | Product vision |
 | [`constitution/mission.md`](constitution/mission.md) | Mission and boundaries |
 | [`constitution/techstack.md`](constitution/techstack.md) | Architecture, **TDD** (§6) |
 | [`constitution/roadmap.md`](constitution/roadmap.md) | Phases and priorities |
-| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Layer summary |

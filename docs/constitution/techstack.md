@@ -170,4 +170,4 @@ Project rule: [`.cursor/rules/tdd.mdc`](../../.cursor/rules/tdd.mdc) (`alwaysApp
 - Shipping third-party API keys in the client.
 - Duplicating curriculum truth in the database without a import/version story.
 
-For a short layer diagram, see [`docs/ARCHITECTURE.md`](../ARCHITECTURE.md) (summary only).
+This document is the canonical reference for the application architecture and layer boundaries.
